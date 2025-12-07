@@ -43,7 +43,10 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	"Machine Maintenance": "public/js/machine_maintenance.js",
+	"Maintenance Employee": "public/js/maintenance_employee.js"
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -117,13 +120,13 @@ app_license = "mit"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+permission_query_conditions = {
+	"Machine Maintenance": "operations.operations.doctype.machine_maintenance.machine_maintenance.get_permission_query_conditions",
+}
+
+has_permission = {
+	"Machine Maintenance": "operations.operations.doctype.machine_maintenance.machine_maintenance.has_permission",
+}
 
 # DocType Class
 # ---------------
@@ -148,23 +151,11 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"operations.tasks.all"
-# 	],
-# 	"daily": [
-# 		"operations.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"operations.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"operations.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"operations.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"weekly": [
+		"operations.operations.tasks.weekly_notifications.send_weekly_overdue_notifications"
+	],
+}
 
 # Testing
 # -------
